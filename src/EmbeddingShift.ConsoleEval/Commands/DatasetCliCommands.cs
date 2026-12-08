@@ -55,7 +55,7 @@ namespace EmbeddingShift.ConsoleEval.Commands
             var useSim = args.Any(a => string.Equals(a, "--sim", StringComparison.OrdinalIgnoreCase));
             var useBaseline = args.Any(a => string.Equals(a, "--baseline", StringComparison.OrdinalIgnoreCase));
 
-            var shift = ParseShift(args);
+            var shift = CreateIdentityShift();
             var gateEps = ParseGateEps(args, defaultEps: 1e-6);
 
             var res = await evalEntry.RunAsync(
@@ -140,7 +140,7 @@ namespace EmbeddingShift.ConsoleEval.Commands
                     chunkOverlap = co;
             }
 
-            var shift = ParseShift(args);
+            var shift = CreateIdentityShift();
 
             var res = await runEntry.RunAsync(
                 shift,
@@ -238,7 +238,7 @@ namespace EmbeddingShift.ConsoleEval.Commands
             var refsPath = Path.Combine(repoRoot, "samples", "insurance", "policies");
             var queriesPath = Path.Combine(repoRoot, "samples", "insurance", "queries");
 
-            var shift = ParseShift(args);
+            var shift = CreateIdentityShift();
 
             var res = await runEntry.RunAsync(
                 shift,
@@ -1006,11 +1006,7 @@ namespace EmbeddingShift.ConsoleEval.Commands
             return Task.FromResult(0);
         }
 
-        private static IShift ParseShift(string[] args)
-        {
-            // Keep the argument for CLI compatibility; the reduced proof path uses identity only.
-            return new NoShiftIngestBased();
-        }
+        private static IShift CreateIdentityShift() => new NoShiftIngestBased();
 
         private static double ParseGateEps(string[] args, double defaultEps)
         {
