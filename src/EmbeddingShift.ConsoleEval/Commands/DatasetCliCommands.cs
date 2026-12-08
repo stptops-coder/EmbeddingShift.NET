@@ -20,12 +20,6 @@ namespace EmbeddingShift.ConsoleEval.Commands
     /// </summary>
     internal static class DatasetCliCommands
     {
-        // Backward-compatible alias for older Program.cs variants.
-        public static Task<int> IngestAsync(
-            string[] args,
-            ConsoleEvalHost host)
-            => IngestRefsAsync(args, host);
-
         public static async Task<int> IngestLegacyAsync(
             string[] args,
             ConsoleEvalHost host)

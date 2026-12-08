@@ -23,7 +23,6 @@ namespace EmbeddingShift.ConsoleEval.MiniInsurance
 
         private WorkflowResult? _baselineResult;
         private WorkflowResult? _firstResult;
-        private WorkflowResult? _firstPlusDeltaResult;
 
         private string? _baselineRunDir;
         private string? _firstRunDir;
@@ -191,8 +190,6 @@ workflowName = "FileBased-Insurance-Mini-FirstPlusPolicyDelta-Pipeline";
                 Log(result.ReportMarkdown("Mini Insurance First+Delta (Pipeline)"));
                 throw new InvalidOperationException("Mini-Insurance First+Delta run failed.");
             }
-
-            _firstPlusDeltaResult = result;
 
             var runsRoot = MiniInsurancePaths.GetRunsRoot();
             _firstPlusDeltaRunDir = await RunPersistor.Persist(

@@ -36,44 +36,6 @@ internal static class MiniInsurancePaths
     }
 
 
-    private static string? GetTenantKeyOrNull()
-    {
-        var raw = Environment.GetEnvironmentVariable("EMBEDDINGSHIFT_TENANT");
-        if (string.IsNullOrWhiteSpace(raw))
-            return null;
-
-        return SanitizeFolderKey(raw);
-    }
-
-    private static string SanitizeFolderKey(string value)
-    {
-        // Keep it predictable and filesystem-safe:
-        // - lower invariant
-        // - allow [a-z0-9-_]
-        // - everything else -> '-'
-        // - trim leading/trailing '-'
-        var s = value.Trim().ToLowerInvariant();
-        if (s.Length == 0)
-            return "tenant";
-
-        var chars = s.ToCharArray();
-        for (var i = 0; i < chars.Length; i++)
-        {
-            var c = chars[i];
-            var ok =
-                (c >= 'a' && c <= 'z') ||
-                (c >= '0' && c <= '9') ||
-                c == '-' ||
-                c == '_';
-            if (!ok)
-                chars[i] = '-';
-        }
-
-        var cleaned = new string(chars).Trim('-');
-        return cleaned.Length == 0 ? "tenant" : cleaned;
-    }
-
-
     /// <summary>
     /// Root for all run artifacts (raw comparison runs etc.).
     /// </summary>
