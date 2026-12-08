@@ -16,9 +16,7 @@ internal static class MiniInsurancePaths
     private const string ResultsDomainKey = "insurance";
 
     private const string RunsFolderName = "runs";
-    private const string TrainingFolderName = "training";
     private const string AggregatesFolderName = "aggregates";
-    private const string InspectFolderName = "inspect";
     private const string DatasetsFolderName = "datasets";
 
 
@@ -43,22 +41,10 @@ internal static class MiniInsurancePaths
         => EnsureSubFolder(RunsFolderName);
 
     /// <summary>
-    /// Root for all training artifacts (training data, learned shifts etc.).
-    /// </summary>
-    public static string GetTrainingRoot()
-        => EnsureSubFolder(TrainingFolderName);
-
-    /// <summary>
     /// Root for all aggregate artifacts (aggregated metrics, summaries etc.).
     /// </summary>
     public static string GetAggregatesRoot()
         => EnsureSubFolder(AggregatesFolderName);
-
-    /// <summary>
-    /// Root for all inspection artifacts (dumps used by inspection tools).
-    /// </summary>
-    public static string GetInspectRoot()
-        => EnsureSubFolder(InspectFolderName);
 
     /// <summary>
     /// Root for generated datasets (staged corpora) under results/insurance/datasets.
