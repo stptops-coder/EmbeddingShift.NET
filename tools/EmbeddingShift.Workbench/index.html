@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmbeddingShift Workbench</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f4f6fa;color:#17233a;margin:0}main{max-width:1000px;margin:auto;padding:20px}h1{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:4px}p{line-height:1.55}.muted{color:#49576b}.panel{background:white;border:1px solid #d5dce7;border-radius:12px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}label{display:block;font-weight:600}select,input[type=number]{display:block;width:100%;margin-top:5px;border:1px solid #aeb9ca;border-radius:6px;padding:10px;font:inherit}button{font:inherit;font-weight:600;padding:11px 16px;border:1px solid #28548a;border-radius:7px;background:#28548a;color:white;cursor:pointer;margin:4px 8px 4px 0}button.secondary{background:white;color:#28548a}button:disabled{opacity:.55;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17233a;color:#ecf0f7;padding:14px;border-radius:8px;max-height:420px;overflow:auto}code{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}a{color:#28548a}[hidden]{display:none!important}.status{font-weight:600}
+</style></head>
+<body><main>
+<h1>EmbeddingShift Interactive Workbench</h1>
+<p class="muted">Lokales Lernlabor · v0 · tatsächliche CLI-Ausführung mit simulierten Embeddings, keine KI-API.</p>
+<section class="panel"><h2>1. Experiment wählen</h2>
+<label for="action">Befehl</label><select id="action">
+<option value="help">CLI-Hilfe</option><option value="smoke">Ingest + Eval (Smoke Demo)</option><option value="pipeline">Mini-Insurance Pipeline</option><option value="train">PosNeg trainieren</option><option value="evaluate">PosNeg auswerten</option><option value="sweep">PowerShell Acceptance Sweep</option></select>
+<div id="params" class="grid" style="margin-top:16px">
+<label data-for="pipeline" hidden><input id="learned" type="checkbox" checked> Learned Delta einschließen</label>
+<label data-for="train" hidden>Trainingsmodus<select id="mode"><option value="micro">Micro</option><option value="production">Production</option></select></label>
+<label data-for="train" hidden>Hard-negative Top-K<input id="hardNeg" type="number" min="1" max="20" value="1"></label>
+<label data-for="evaluate" hidden>Shift-Stärke<input id="scale" type="number" min="0" max="2" step="0.05" value="1"></label>
+<label data-for="evaluate" hidden><input id="latest" type="checkbox"> Letzten statt besten Trainingsstand verwenden</label>
+<label data-for="sweep" hidden>Policen<input id="policies" type="number" min="1" max="500" value="40"></label>
+<label data-for="sweep" hidden>Queries<input id="queries" type="number" min="1" max="1000" value="80"></label>
+<label data-for="sweep" hidden>Stages<input id="stages" type="number" min="1" max="3" value="1"></label>
+</div>
+<h3>Was passiert?</h3><p id="explain"></p>
+<details><summary>Codepfad / Debug-Tour</summary><p id="codepath"></p></details>
+</section>
+<section class="panel"><h2>2. Tatsächlicher Aufruf</h2>
+<p class="muted">Vorschau zeigt die Argumente, die das lokale Backend an den Prozess übergibt. Kein frei editierbarer Shell-Befehl.</p>
+<button id="preview" class="secondary">Befehl anzeigen</button><button id="run">Ausführen</button><pre id="command">Noch kein Aufruf.</pre>
+<p id="status" class="status" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>3. Reale Ergebnisse</h2>
+<p>Die Konsolenausgabe erscheint nach Beendigung. Für Sweep-Läufe steht der separate Ergebnisordner in der Konsolenausgabe.</p>
+<p>CLI-Sitzungsordner: <code id="session">Wird geladen ...</code></p><pre id="output">Noch keine Ausführung.</pre></section>
+<section class="panel"><h2>4. Nächster Lernschritt</h2><p>Vergleiche bei PosNeg eine Shift-Stärke von 0 mit 0,35 und 1. Verwende denselben Trainingsstand. Das zeigt den Einfluss der Skalierung auf die Suchergebnisse, belegt aber noch keine Generalisierung auf unabhängige Daten.</p><p>Reset, Promote, Rollback, externe APIs und Netzwerkfreigabe sind in v0 absichtlich nicht enthalten.</p></section>
+</main><script>
+const by=id=>document.getElementById(id);
+const notes={
+help:["Zeigt registrierte Befehle und globale Optionen. Die Workbench verwendet die aktuellen kanonischen Einstiege.","ConsoleEvalCli.RunAsync → BuildCommands / PrintHelp."],
+smoke:["Liest die Demo-Daten ein, validiert die gespeicherten Embeddings und startet die Auswertung.","DatasetCliCommands → DatasetIngestEntry → DatasetEvalEntry. Tour 07 / 09."],
+pipeline:["Vergleicht Baseline, FirstShift und First+Delta. Bei aktivierter Lernoption kommt LearnedDelta hinzu.","MiniInsuranceDomainPack → MiniInsuranceFirstDeltaPipeline → FileBasedInsuranceMiniWorkflow. Tour 06 / 10."],
+train:["Lernt einen globalen Delta-Vektor aus passenden und unpassenden Dokumenten. Hard-negative Top-K steuert die Anzahl berücksichtigter schwerer Negativbeispiele.","MiniInsurancePosNegTrainer → PosNegDeltaVectorLearner. Tour 04."],
+evaluate:["Lädt den letzten oder bestbewerteten Trainingsstand und bewertet Baseline gegen den skalierten Shift. Ohne gespeichertes Delta fällt der Runner auf die Baseline zurück.","MiniInsurancePosNegRunner. Tour 05."],
+sweep:["Erzeugt einen gestuften Datensatz, startet die Pipeline und vergleicht die Läufe. Der Seed ist 1337; automatische Promotion bleibt aus.","21-AcceptanceSweep-Deterministic.ps1 → ConsoleEval → runs-compare / runs-decide. Bezug zu Tour 11."]
+};
+function refresh(){const a=by("action").value;document.querySelectorAll("[data-for]").forEach(n=>n.hidden=n.dataset.for!==a);by("explain").textContent=notes[a][0];by("codepath").textContent=notes[a][1];by("command").textContent="Parameter geändert – neue Vorschau erstellen.";}
+function payload(){const a=by("action").value;const num=(id,lo,hi,integer=true)=>{const input=by(id),v=Number(input.value);if(!input.value.trim()||!Number.isFinite(v)||v<lo||v>hi||(integer&&!Number.isInteger(v)))throw Error("Ungültiger Wert: "+id);return v;};return{action:a,learned:by("learned").checked,mode:by("mode").value,hardNeg:num("hardNeg",1,20),scale:num("scale",0,2,false),latest:by("latest").checked,policies:num("policies",1,500),queries:num("queries",1,1000),stages:num("stages",1,3)};}
+async function post(route,data){const r=await fetch("/api/"+route,{method:"POST",headers:{"Content-Type":"application/json","X-Workbench":"local"},body:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error([result.error||result.detail||("HTTP "+r.status),result.stdout,result.stderr].filter(Boolean).join("\n"));return result;}
+async function execute(run){by("preview").disabled=by("run").disabled=true;const controls=[by("action"),...document.querySelectorAll("#params input,#params select")];controls.forEach(n=>n.disabled=true);try{const p=payload();const plan=await post("preview",p);by("command").textContent=plan.executable+"\n"+plan.arguments.map(a=>JSON.stringify(a)).join(" ")+"\n\n"+plan.note;if(!run){by("status").textContent="Vorschau bereit.";return;}by("status").textContent="Programm läuft. Ausgabe folgt nach Abschluss.";by("output").textContent="Warte auf Prozessende ...";const r=await post("run",p);by("status").textContent="Prozess beendet · Exit-Code "+r.exitCode;by("output").textContent=(r.stdout||"(Keine Standardausgabe)")+(r.stderr?"\n\n--- STDERR ---\n"+r.stderr:"");}catch(e){by("status").textContent="Fehler: "+e.message; if(run)by("output").textContent=e.message;}finally{controls.forEach(n=>n.disabled=false);by("preview").disabled=by("run").disabled=false;}}
+by("action").addEventListener("change",refresh);document.querySelectorAll("#params input,#params select").forEach(n=>n.addEventListener("change",refresh));by("preview").addEventListener("click",()=>execute(false));by("run").addEventListener("click",()=>execute(true));refresh();fetch("/api/session").then(r=>r.json()).then(r=>by("session").textContent=r.session).catch(()=>by("session").textContent="Nicht verfügbar");
+</script></body></html>
