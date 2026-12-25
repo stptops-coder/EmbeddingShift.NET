@@ -1,0 +1,9 @@
+# Optional BERT run on 64-bit Windows/Linux, CPython 3.12.
+# Run restore.py for the PyTorch CPU index and the other dependencies.
+# replay.py and test_spike.py require no external packages.
+torch==2.8.0+cpu
+transformers==4.57.6
+tokenizers==0.22.1
+safetensors==0.8.0
+huggingface-hub==0.36.2
+numpy==2.3.5

@@ -1,0 +1,349 @@
+{
+  "config": {
+    "model": "NeuML/bert-tiny-sts-last-pooling",
+    "revision": "d13ecc9ebcdb628f3c556406cb22f9b33fbe46fa",
+    "repo": "stptops-coder/EmbeddingShift.NET",
+    "commit": "98cd2696b56260cfe6f6582906223f61121f2d74",
+    "steps": 20,
+    "lr": 0.6,
+    "logit_scale": 16.0,
+    "weight": "encoder.layer.1.output.LayerNorm.weight",
+    "primary_metric": "top1",
+    "primary_split": "T",
+    "seed": 0
+  },
+  "documents": [
+    {
+      "id": "policy-fire-water",
+      "text": "This insurance policy covers fire and water damage to the insured property.\nIt excludes intentional damage and war-related incidents."
+    },
+    {
+      "id": "policy-flood-storm",
+      "text": "This policy covers flood and storm damage after heavy rain or storms.\nSome exclusions may apply for properties in high-risk areas."
+    },
+    {
+      "id": "policy-theft-claims",
+      "text": "This policy covers theft of personal belongings.\nClaims must be reported within a defined time window after the incident."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "split": "train",
+      "text": "fire and water damage to the house",
+      "target": 0
+    },
+    {
+      "id": "q2",
+      "split": "train",
+      "text": "theft of personal belongings and claims",
+      "target": 2
+    },
+    {
+      "id": "q3",
+      "split": "train",
+      "text": "flood and storm damage after heavy rain",
+      "target": 1
+    },
+    {
+      "id": "q4",
+      "split": "train",
+      "text": "flood damage to basement",
+      "target": 1
+    },
+    {
+      "id": "q5",
+      "split": "train",
+      "text": "storm damage and flood damage to property",
+      "target": 1
+    },
+    {
+      "id": "P01",
+      "split": "P",
+      "text": "Which policy covers fire damage to my home?",
+      "target": 0
+    },
+    {
+      "id": "P02",
+      "split": "P",
+      "text": "Is storm damage after heavy rain covered?",
+      "target": 1
+    },
+    {
+      "id": "P03",
+      "split": "P",
+      "text": "Where are thefts of personal belongings covered?",
+      "target": 2
+    },
+    {
+      "id": "P04",
+      "split": "P",
+      "text": "A pipe burst in my flat and soaked the floor. Which document should I open?",
+      "target": 0
+    },
+    {
+      "id": "P05",
+      "split": "P",
+      "text": "The river overflowed its banks and submerged our cellar. Which document applies?",
+      "target": 1
+    },
+    {
+      "id": "P06",
+      "split": "P",
+      "text": "Someone stole my bicycle. Which section should I read?",
+      "target": 2
+    },
+    {
+      "id": "P07",
+      "split": "P",
+      "text": "Which policy excludes intentional damage?",
+      "target": 0
+    },
+    {
+      "id": "P08",
+      "split": "P",
+      "text": "Where are possible exclusions for high-risk areas mentioned?",
+      "target": 1
+    },
+    {
+      "id": "P09",
+      "split": "P",
+      "text": "Which document sets a time window for reporting an incident?",
+      "target": 2
+    },
+    {
+      "id": "P10",
+      "split": "P",
+      "text": "A storm hit the town. Which policy explicitly excludes war-related incidents?",
+      "target": 0
+    },
+    {
+      "id": "P11",
+      "split": "P",
+      "text": "I already checked the fire policy. Where are flood exclusions for risky locations discussed?",
+      "target": 1
+    },
+    {
+      "id": "P12",
+      "split": "P",
+      "text": "During the flood my bag was stolen. How long do I have to report the theft?",
+      "target": 2
+    },
+    {
+      "id": "N01",
+      "split": "N",
+      "text": "A kitchen fire destroyed the cupboards. Which policy mentions this risk?",
+      "target": 0
+    },
+    {
+      "id": "N02",
+      "split": "N",
+      "text": "Heavy rain flooded the ground floor. Where do I look?",
+      "target": 1
+    },
+    {
+      "id": "N03",
+      "split": "N",
+      "text": "My camera was stolen on holiday. Which policy should I read?",
+      "target": 2
+    },
+    {
+      "id": "N04",
+      "split": "N",
+      "text": "My washing machine leaked onto the parquet. Where are water losses described?",
+      "target": 0
+    },
+    {
+      "id": "N05",
+      "split": "N",
+      "text": "Wind tore tiles off the roof in last night's storm.",
+      "target": 1
+    },
+    {
+      "id": "N06",
+      "split": "N",
+      "text": "A pickpocket took my wallet on the train. What document should I consult?",
+      "target": 2
+    },
+    {
+      "id": "N07",
+      "split": "N",
+      "text": "Is there a clause for damage that I caused on purpose?",
+      "target": 0
+    },
+    {
+      "id": "N08",
+      "split": "N",
+      "text": "Are there special terms for homes located in a high-risk flood zone?",
+      "target": 1
+    },
+    {
+      "id": "N09",
+      "split": "N",
+      "text": "How soon do I need to notify you about stolen items?",
+      "target": 2
+    },
+    {
+      "id": "N10",
+      "split": "N",
+      "text": "The fire brigade put out a blaze. Where does it say that war is excluded?",
+      "target": 0
+    },
+    {
+      "id": "N11",
+      "split": "N",
+      "text": "A stream broke its banks and water flowed into the garage.",
+      "target": 1
+    },
+    {
+      "id": "N12",
+      "split": "N",
+      "text": "Our apartment was burgled while we were away. Where are our possessions mentioned?",
+      "target": 2
+    },
+    {
+      "id": "N13",
+      "split": "N",
+      "text": "I have a separate storm policy. Which text deals with a fire in my garage?",
+      "target": 0
+    },
+    {
+      "id": "N14",
+      "split": "N",
+      "text": "Water came from a river, not a pipe. Which section deals with flooding?",
+      "target": 1
+    },
+    {
+      "id": "N15",
+      "split": "N",
+      "text": "The police recovered my belongings after the storm. Where is the theft reporting window?",
+      "target": 2
+    },
+    {
+      "id": "N16",
+      "split": "N",
+      "text": "A radiator pipe failed and damaged the inside of my home.",
+      "target": 0
+    },
+    {
+      "id": "N17",
+      "split": "N",
+      "text": "Where are exclusions for houses threatened by flash floods described?",
+      "target": 1
+    },
+    {
+      "id": "N18",
+      "split": "N",
+      "text": "A laptop disappeared from my desk. Is there a deadline for notifying the insurer?",
+      "target": 2
+    },
+    {
+      "id": "T01",
+      "split": "T",
+      "text": "A candle set the curtains alight. Which wording deals with fire in a dwelling?",
+      "target": 0
+    },
+    {
+      "id": "T02",
+      "split": "T",
+      "text": "Do any of the texts mention special exclusions for a property in a flood-prone district?",
+      "target": 1
+    },
+    {
+      "id": "T03",
+      "split": "T",
+      "text": "My wallet was taken from my coat. Which policy is about the loss of personal possessions to thieves?",
+      "target": 2
+    },
+    {
+      "id": "T04",
+      "split": "T",
+      "text": "After a break-in I need to report the loss. Which text specifies a reporting window?",
+      "target": 2
+    },
+    {
+      "id": "T05",
+      "split": "T",
+      "text": "Someone damaged their own property deliberately. Where is the exclusion for that stated?",
+      "target": 0
+    },
+    {
+      "id": "T06",
+      "split": "T",
+      "text": "Gale-force winds damaged a roof. Which document mentions storm losses?",
+      "target": 1
+    },
+    {
+      "id": "T07",
+      "split": "T",
+      "text": "The whole street went under after days of heavy rain. Which wording mentions this type of flooding?",
+      "target": 1
+    },
+    {
+      "id": "T08",
+      "split": "T",
+      "text": "The aquarium cracked and water damaged the living room. Which policy mentions water damage to the insured property?",
+      "target": 0
+    },
+    {
+      "id": "T09",
+      "split": "T",
+      "text": "The suitcase was not damaged during the storm. It was stolen. Which text covers theft?",
+      "target": 2
+    },
+    {
+      "id": "T10",
+      "split": "T",
+      "text": "An apartment was damaged in an armed conflict. Which document explicitly rules out war-related events?",
+      "target": 0
+    },
+    {
+      "id": "T11",
+      "split": "T",
+      "text": "My watch was snatched while I was outside. Which text mentions stolen belongings?",
+      "target": 2
+    },
+    {
+      "id": "T12",
+      "split": "T",
+      "text": "I found a clause about water damage, but I want the one on storms following heavy rain.",
+      "target": 1
+    },
+    {
+      "id": "T13",
+      "split": "T",
+      "text": "Which document sets a time limit for telling the insurer about a theft?",
+      "target": 2
+    },
+    {
+      "id": "T14",
+      "split": "T",
+      "text": "We have ruled out a leaking pipe. A river rose and flooded the basement. Which wording addresses floods?",
+      "target": 1
+    },
+    {
+      "id": "T15",
+      "split": "T",
+      "text": "An electrical fault started a blaze in the attic. Where is fire damage described?",
+      "target": 0
+    },
+    {
+      "id": "T16",
+      "split": "T",
+      "text": "The broker warned of restrictions in high-risk areas. Which section deals with that location risk?",
+      "target": 1
+    },
+    {
+      "id": "T17",
+      "split": "T",
+      "text": "The roof survived the storm. It was a leaking tap that caused water damage indoors. Where is water damage mentioned?",
+      "target": 0
+    },
+    {
+      "id": "T18",
+      "split": "T",
+      "text": "After a fire, a stranger stole my handbag. I need the wording about theft of personal effects.",
+      "target": 2
+    }
+  ]
+}
